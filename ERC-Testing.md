@@ -233,6 +233,98 @@ const erc721abi = [
         "type": "function"
     }
 ];
+const erc1155abi = [
+    {
+        "inputs": [],
+        "payable": false,
+        "stateMutability": "nonpayable",
+        "type": "constructor"
+    },
+    {
+        "constant": true,
+        "inputs": [
+            { "name": "account", "type": "address" },
+            { "name": "token_id", "type": "uint256" }
+        ],
+        "name": "balanceOf",
+        "outputs": [
+            { "name": "", "type": "uint256" }
+        ],
+        "payable": false,
+        "stateMutability": "view",
+        "type": "function"
+    },
+    {
+        "constant": true,
+        "inputs": [
+            { "internalType": "address[]", "name": "account", "type": "address[]" },
+            { "internalType": "uint256[]", "name": "account", "type": "uint256[]" }
+        ],
+        "name": "balanceOfBatch",
+        "outputs": [
+            { "name": "", "type": "uint256[]" }
+        ],
+        "payable": false,
+        "stateMutability": "view",
+        "type": "function"
+    },
+    {
+        "constant": true,
+        "inputs": [
+            { "internalType": "address", "name": "from", "type": "address" },
+            { "internalType": "address", "name": "to", "type": "address" },
+            { "internalType": "uint256", "name": "token_id", "type": "uint256" },
+            { "internalType": "uint256", "name": "value", "type": "uint256" },
+            { "internalType": "bytes", "name": "data", "type": "bytes" }
+        ],
+        "name": "safeTransferFrom",
+        "outputs": [],
+        "payable": false,
+        "stateMutability": "view",
+        "type": "function"
+    },
+    {
+        "constant": true,
+        "inputs": [
+            { "internalType": "address", "name": "from", "type": "address" },
+            { "internalType": "address", "name": "to", "type": "address" },
+            { "internalType": "uint256[]", "name": "token_id", "type": "uint256[]" },
+            { "internalType": "uint256[]", "name": "value", "type": "uint256[]" },
+            { "internalType": "bytes", "name": "data", "type": "bytes" }
+        ],
+        "name": "safeBatchTransferFrom",
+        "outputs": [
+            { "name": "", "type": "uint256[]" }
+        ],
+        "payable": false,
+        "stateMutability": "view",
+        "type": "function"
+    },
+    {
+        "constant": false,
+        "inputs": [
+            { "internalType": "address", "name": "_operator", "type": "address" },
+            { "internalType": "bool", "name": "_approved", "type": "bool" }
+        ],
+        "name": "setApprovalForAll",
+        "outputs": [],
+        "payable": false,
+        "stateMutability": "nonpayable",
+        "type": "function"
+    },
+    {
+        "constant": false,
+        "inputs": [
+            { "internalType": "address", "name": "owner", "type": "address" },
+            { "internalType": "address", "name": "operator", "type": "address" }
+        ],
+        "name": "isApprovedForAll",
+        "outputs": [{ "internalType": "bool", "name": "", "type": "bool" }],
+        "payable": false,
+        "stateMutability": "nonpayable",
+        "type": "function"
+    }
+];
 
 module.exports = {
   provider: null,
@@ -242,6 +334,7 @@ module.exports = {
   },
   erc20abi: erc20abi,
   erc721abi: erc721abi,
+  erc1155abi: erc1155abi,
 };
 ```
 
@@ -251,7 +344,7 @@ npm install truffle-hdwallet-provider web3@1.3.3
 ```
 
 3. Modify the contract addresss that you deployed, then run creating following test script,
-and run by `node erc20.js` or `node erc721.js`
+and run by `node erc20.js`, `node erc721.js` or `node erc1155.js`
 
 ```js
 // erc20.js
@@ -456,6 +549,78 @@ const utils = require('./utils');
 })();
 ```
 
+```js
+// erc1155.js
+const utils = require('./utils');
+
+(async () => {
+  const web3 = utils.web3();
+  let accounts = await web3.eth.getAccounts();
+  console.log(`accounts: ${JSON.stringify(accounts)}`);
+  console.log(`${accounts[0]} balance: ${await web3.eth.getBalance(accounts[0])}`);
+  console.log(`${accounts[1]} balance: ${await web3.eth.getBalance(accounts[1])}`);
+
+  // TODO modify contract address after deploy
+  let contractAddress = "0xde906e22fbdfba3bed7fb15aa69278e2ed89659c";
+
+  let contract = new web3.eth.Contract(utils.erc1155abi, contractAddress);
+
+  let result;
+
+  result = await contract.methods.balanceOf(accounts[0], 1).call();
+  console.log(`contract.balanceOf(${accounts[0]}, 1) = ${result}`);
+  result = await contract.methods.balanceOf(accounts[0], 2).call();
+  console.log(`contract.balanceOf(${accounts[0]}, 2) = ${result}`);
+  result = await contract.methods.balanceOf(accounts[0], 3).call();
+  console.log(`contract.balanceOf(${accounts[0]}, 3) = ${result}`);
+
+  result = await contract.methods.balanceOfBatch([accounts[0], accounts[1]], [1,1]).call();
+  console.log(`contract.balanceOfBatch([accounts[0], accounts[1]], [1,1]) = ${result}`);
+  result = await contract.methods.balanceOfBatch([accounts[0], accounts[1]], [2,2]).call();
+  console.log(`contract.balanceOfBatch([accounts[0], accounts[1]], [2,2]) = ${result}`);
+  result = await contract.methods.balanceOfBatch([accounts[0], accounts[1]], [3,3]).call();
+  console.log(`contract.balanceOfBatch([accounts[0], accounts[1]], [3,3]) = ${result}`);
+
+  await contract.methods.setApprovalForAll(accounts[1], true)
+      .send({ from: accounts[0] })
+      .on('receipt', function (receipt) {
+    console.log(`${accounts[0]} approve address(${accounts[1]})`);
+  });
+
+  result = await contract.methods.isApprovedForAll(accounts[0], accounts[1]).call();
+  console.log(`contract.isApprovedForAll(${accounts[0]},${accounts[1]}) = ${result}`);
+
+  await contract.methods.safeTransferFrom(accounts[0], accounts[1], 1, 1, [])
+      .send({ from: accounts[1] })
+      .on('receipt', function (receipt) {
+    console.log(`${accounts[1]} transfer token 1 value 1 from ${accounts[0]} to address(${accounts[1]})`);
+  });
+
+  result = await contract.methods.balanceOfBatch([accounts[0], accounts[1]], [1,1]).call();
+  console.log(`contract.balanceOfBatch([accounts[0], accounts[1]], [1,1]) = ${result}`);
+  result = await contract.methods.balanceOfBatch([accounts[0], accounts[1]], [2,2]).call();
+  console.log(`contract.balanceOfBatch([accounts[0], accounts[1]], [2,2]) = ${result}`);
+  result = await contract.methods.balanceOfBatch([accounts[0], accounts[1]], [3,3]).call();
+  console.log(`contract.balanceOfBatch([accounts[0], accounts[1]], [3,3]) = ${result}`);
+
+  await contract.methods.safeBatchTransferFrom(accounts[0], accounts[1], [2,3], [1,2], [])
+      .send({ from: accounts[1] })
+      .on('receipt', function (receipt) {
+    console.log(`${accounts[1]} transfer token 2 value 1 and token 3 value 2 from ${accounts[0]} to address(${accounts[1]})`);
+    // console.log(receipt)
+  });
+
+  result = await contract.methods.balanceOfBatch([accounts[0], accounts[1]], [1,1]).call();
+  console.log(`contract.balanceOfBatch([accounts[0], accounts[1]], [1,1]) = ${result}`);
+  result = await contract.methods.balanceOfBatch([accounts[0], accounts[1]], [2,2]).call();
+  console.log(`contract.balanceOfBatch([accounts[0], accounts[1]], [2,2]) = ${result}`);
+  result = await contract.methods.balanceOfBatch([accounts[0], accounts[1]], [3,3]).call();
+  console.log(`contract.balanceOfBatch([accounts[0], accounts[1]], [3,3]) = ${result}`);
+
+  await utils.provider.engine.stop();
+})();
+```
+
 4. check the results
 Following are the examples for running the tokens test scripts
 
@@ -513,4 +678,28 @@ contract.balanceOf(0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993) = 0
 contract.balanceOf(0x1cCA28600d7491365520B31b466f88647B9839eC) = 3
 0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993 approve address(0x1cCA28600d7491365520B31b466f88647B9839eC)
 contract.isApprovedForAll(0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993,0x1cCA28600d7491365520B31b466f88647B9839eC) = false
+```
+
+- erc1155
+
+```text
+accounts: ["0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993","0x1cCA28600d7491365520B31b466f88647B9839eC","0x6Be02d1d3665660d22FF9624b7BE0551ee1Ac91b"]
+0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993 balance: 4972999999999997532497
+0x1cCA28600d7491365520B31b466f88647B9839eC balance: 1999999999999685323
+contract.balanceOf(0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993, 1) = 1
+contract.balanceOf(0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993, 2) = 2
+contract.balanceOf(0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993, 3) = 3
+contract.balanceOfBatch([accounts[0], accounts[1]], [1,1]) = 1,0
+contract.balanceOfBatch([accounts[0], accounts[1]], [2,2]) = 2,0
+contract.balanceOfBatch([accounts[0], accounts[1]], [3,3]) = 3,0
+0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993 approve address(0x1cCA28600d7491365520B31b466f88647B9839eC)
+contract.isApprovedForAll(0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993,0x1cCA28600d7491365520B31b466f88647B9839eC) = true
+0x1cCA28600d7491365520B31b466f88647B9839eC transfer token 1 value 1 from 0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993 to address(0x1cCA28600d7491365520B31b466f88647B9839eC)
+contract.balanceOfBatch([accounts[0], accounts[1]], [1,1]) = 0,1
+contract.balanceOfBatch([accounts[0], accounts[1]], [2,2]) = 2,0
+contract.balanceOfBatch([accounts[0], accounts[1]], [3,3]) = 3,0
+0x1cCA28600d7491365520B31b466f88647B9839eC transfer token 2 value 1 and token 3 value 2 from 0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993 to address(0x1cCA28600d7491365520B31b466f88647B9839eC)
+contract.balanceOfBatch([accounts[0], accounts[1]], [1,1]) = 0,1
+contract.balanceOfBatch([accounts[0], accounts[1]], [2,2]) = 1,1
+contract.balanceOfBatch([accounts[0], accounts[1]], [3,3]) = 1,2
 ```
