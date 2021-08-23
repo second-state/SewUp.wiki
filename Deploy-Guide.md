@@ -17,9 +17,9 @@ address = "0xXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
 
 #### Install sewup tool and deploy
 Install deploy tool 
-1. Install `wasm2wat`
-2. Install cargo-sewup
+1. Install cargo-sewup
   `cargo install cargo-sewup`
+2. Provide deploy section in the `Cargo.toml` of the contract
 3. Deploy
   `cargo sewup`
 
