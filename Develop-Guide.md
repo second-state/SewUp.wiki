@@ -4,7 +4,7 @@ Develop Guide
 Sewup helps you develop ewasm contract easier, and providing a lot of macros to make things smooth.  
 Here is the guide to help you using this macro.
 
-# Test the contract 
+## Test the contract 
 In traditional block chain contract developing, developers need to deploy the compiled contract on test net.
 We want the developing experience follows the Rust way, 
 and developer can test the contract as normal Rust project without handling the deploying issues.
@@ -13,7 +13,7 @@ To do this, we are using [WasmEdge](https://github.com/WasmEdge/WasmEdge) as the
 WasmEdge also is a VM/runtime for several block chain network, edge computing platform and AI platform, for example, [ParaState](https://www.parastate.io/)
 Besides, the test frame will automatically setup the contract caller, which still can be customized I will mentions in details later.
 
-## A quick view to running test for contract
+### A quick view to running test for contract
 
 You can go to [example/default-contract](https://github.com/second-state/SewUp/tree/main/examples/default-contract), and run `Cargo test`
 Here is the test result you will see.
