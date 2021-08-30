@@ -8,3 +8,5 @@ If you are a contract developer and want to use Sewup to build a project, you ca
 If you are a devops or block chain operator and want to deploy a sewup project, you can refer [Deploy Guide](https://github.com/second-state/SewUp/wiki/Deploy-Guide).
 
 If you are a contributor, it is welcome to work on everything on this github, including this wiki pages.
+
+The [appendix](https://github.com/second-state/SewUp/wiki/Appendix) are some material for a developler without blockchain background.
