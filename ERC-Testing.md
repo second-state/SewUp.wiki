@@ -4,7 +4,8 @@ Once you deploy the contract followed by [Deploy Guide](https://github.com/secon
 
 It is easy to test the token contract work fine by javascript.
 
-1. Create utils.js with contract abi like this, and provide URL for the blockchain network and alsoe two private key
+### Prepare abi and accounts
+Create utils.js with contract abi like this, and provide URL for the blockchain network and also two private key
 for account with currency.
 ```js
 // utils.js
@@ -338,14 +339,17 @@ module.exports = {
 };
 ```
 
-2. Install the depedency of javascript
+### Install
+Install the depedency of javascript
 ```
 npm install truffle-hdwallet-provider web3@1.3.3
 ```
 
-3. Modify the contract addresss that you deployed, then run creating following test script,
+### Testing Scripts
+Modify the contract addresss that you deployed, then run creating following test script,
 and run by `node erc20.js`, `node erc721.js` or `node erc1155.js`
 
+#### ERC-20
 ```js
 // erc20.js
 const utils = require('./utils');
@@ -439,6 +443,7 @@ const utils = require('./utils');
 })();
 ```
 
+#### ERC-721
 ```js
 // erc721.js
 const utils = require('./utils');
@@ -549,6 +554,7 @@ const utils = require('./utils');
 })();
 ```
 
+#### ERC-1155
 ```js
 // erc1155.js
 const utils = require('./utils');
@@ -621,11 +627,11 @@ const utils = require('./utils');
 })();
 ```
 
-4. check the results
+### Expected results
+Check the results
 Following are the examples for running the tokens test scripts
 
-- erc20
-
+#### ERC-20
 ```text
 accounts: ["0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993","0x1cCA28600d7491365520B31b466f88647B9839eC"]
 0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993 balance: 8999976899998221840
@@ -648,8 +654,7 @@ contract.balanceOf(0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993) = 996
 contract.balanceOf(0x1cCA28600d7491365520B31b466f88647B9839eC) = 4
 ```
 
-- erc721
-
+#### ERC-721
 ```text
 accounts: ["0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993","0x1cCA28600d7491365520B31b466f88647B9839eC"]
 0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993 balance: 8999976899998087779
@@ -680,8 +685,7 @@ contract.balanceOf(0x1cCA28600d7491365520B31b466f88647B9839eC) = 3
 contract.isApprovedForAll(0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993,0x1cCA28600d7491365520B31b466f88647B9839eC) = false
 ```
 
-- erc1155
-
+#### ERC-1155
 ```text
 accounts: ["0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993","0x1cCA28600d7491365520B31b466f88647B9839eC","0x6Be02d1d3665660d22FF9624b7BE0551ee1Ac91b"]
 0x8663DBF0cC68AaF37fC8BA262F2df4c666a41993 balance: 4972999999999997532497
