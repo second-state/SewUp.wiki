@@ -9,7 +9,7 @@ In following sections, I will describe that how sewup project deploy on the bloc
 this method is easier and the build will automatically done be fore deployment.
 
 ### Providing deployment information
-Following deploy configure should provide in `Cargo.toml`.
+Following deploy configure should provide in `sewup.toml`.
 Besides, you may optionally change the `gas` and the `gas_price` as you need.
 ```toml
 [deploy]
