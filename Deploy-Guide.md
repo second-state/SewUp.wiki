@@ -23,7 +23,7 @@ address = "0xXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
 ### Install sewup tool and deploy
 Install deploy tool 
 1. Install cargo-sewup
-  `cargo install cargo-sewup`
+  `cargo install --version 0.1.2-1 cargo-sewup`
 2. Provide deploy section in the `Cargo.toml` of the contract
 3. Deploy
   `cargo sewup`
