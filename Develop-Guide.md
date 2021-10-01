@@ -8,13 +8,16 @@ Here is the guide to help you using this macro.
 
 ### With `cargo-sewup` command line tool
 You can initialize the project with `cargo-sewup` (required version >0.1.2-1)
+Also you can init sewup project with different mode of [`ewasm_main`](https://second-state.github.io/SewUp/sewup_derive/attr.ewasm_main.html) with `--mode` or `-m` option, the difference mode will return different output, the return output maybe be wrapped by the result of Rust, or unwrap automatically.
+If you only care the contract is executed fail or not, you can use default mode without `-m` or `--mode` option.
+
 1. Install cargo-sewup
-  `cargo install --version 0.1.2-1 cargo-sewup`
+  `cargo install cargo-sewup`
 2. Initialize project
   - In current folder
-    `cargo sewup init`
+    `cargo sewup init -m <auto|rusty>`
   - In specific folder
-    `cargo sewup init -p /path/to/folder`
+    `cargo sewup init -p /path/to/folder -m <auto|rusty>`
 
 ### Manually initialized the project
 Following is the minimal setting to initial a sewup project.
