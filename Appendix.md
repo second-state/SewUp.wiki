@@ -30,3 +30,19 @@ For example the faucet of Parastate is [here](http://faucet.parastate.io/).
 
 3. Buy from someone or the Exchange
 If aforementioned ways are too technical or wasting time, buy the currency from someone or the exchange may be a good way.
+
+# Compare with other framework
+## Compare with Solana
+| Item             | SewUp (v0.1.3)                      | Solana (v1.7.14)                                      |
+|------------------|-------------------------------------|-------------------------------------------------------|
+| Chain            | Non-specific (need ewasm support)   | Solana chain                                          |
+| Comput           | Single thread                       | GPU                                                   |
+| <hr>             | <hr>                                | <hr>                                                  |
+| Initialze        | `cargo sewup init -m <MODE>`        | `cargo init` <br> add `/Xargo.toml` <br> add `target` |
+| Build            | `cargo sewup --build-only`          | `cargo build-bpf`                                     |
+| Deploy           | add `sewup.toml` <br> `cargo sewup` | `solana program deploy <PATH>`                        |
+| <hr>             | <hr>                                | <hr>                                                  |
+| Signature        | 4 bytes                             | 64 bytes                                              |
+| Address          | 20 bytes                            | 32 bytes                                              |
+| <hr>             | <hr>                                | <hr>                                                  |
+| IO binary format | Serialize trait with bincode        | Not limited (need implement trait Pack)               |
