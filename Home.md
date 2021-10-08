@@ -1,6 +1,8 @@
 Welcome to the SewUp Wiki!
 
-In the wiki, you can find the documents help you hands on Sewup in a quick way by the role of you.
+First, I highly recommend you to read the [workshop slide](https://slides.com/yanganto/ethereum-wasm-in-rust) before you starting using  this framework.
+
+Then, based on the role of you, you can find the wiki documents help you hands on Sewup.
 Besides, please also take [Rust doc of Sewup](https://second-state.github.io/SewUp/sewup/) and [Rust doc of Sewup](https://second-state.github.io/SewUp/sewup_derive/) into reference.
 
 If you are a contract developer and want to use Sewup to build a project, you can refer [Develop Guide](https://github.com/second-state/SewUp/wiki/Develop-Guide).
