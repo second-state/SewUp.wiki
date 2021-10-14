@@ -38,7 +38,7 @@ If aforementioned ways are too technical or wasting time, buy the currency from 
 | Chain            | Non-specific (need ewasm support)   | Solana chain                                          |
 | Comput           | Single thread                       | GPU                                                   |
 | <hr>             | <hr>                                | <hr>                                                  |
-| Initialze        | `cargo sewup init -m <MODE>`        | `cargo init` <br> add `/Xargo.toml` <br> add `target` |
+| Initialize       | `cargo sewup init -m <MODE>`        | `cargo init` <br> add `/Xargo.toml` <br> add `target` |
 | Build            | `cargo sewup --build-only`          | `cargo build-bpf`                                     |
 | Deploy           | add `sewup.toml` <br> `cargo sewup` | `solana program deploy <PATH>`                        |
 | <hr>             | <hr>                                | <hr>                                                  |

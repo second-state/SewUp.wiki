@@ -340,13 +340,13 @@ module.exports = {
 ```
 
 ### Install
-Install the depedency of javascript
+Install the dependency of javascript
 ```
 npm install truffle-hdwallet-provider web3@1.3.3
 ```
 
 ### Testing Scripts
-Modify the contract addresss that you deployed, then run creating following test script,
+Modify the contract address that you deployed, then run creating following test script,
 and run by `node erc20.js`, `node erc721.js` or `node erc1155.js`
 
 #### ERC-20
