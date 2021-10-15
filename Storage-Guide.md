@@ -5,8 +5,8 @@ The basic storage unit of Ethereum is `Bytes32`, this means you still need store
 
 In SewUp, the [Raw][raw] structure is the basic storage unit.  It also a wrapper of `Bytes32`.  It is easy to convert from [Address](address), unsigned integers, `str`, `&str`, `String`, `&String`, `Vec<u8>`, `[u8]`, `Address`, unsigned integer types or into `Bytes32`, `Bytes20`.  [Row][row] is the list structure of `Raw`, and `Raw` can `try_from` `Row`, on the other hand `Raw` can convert into `Row`.
 
-For examples
-```
+For example,
+```rust
 let proposals_bucket = storage.bucket::<usize, Proposal>("proposals")?
 let raw = Raw::from(777usize);
 let lucky_number: usize = raw.into();
@@ -20,6 +20,14 @@ Here are some suggestions:
 
 If you want to store a limited length of String, you can use the [SizedString!][sized string macro] and [SizedString][sized string], 
 this macro help you use correct size of `Raw` to store the String.
+
+For example,
+```rust
+let ss = sewup::types::SizedString::new(10).from_str("hello").unwrap();
+assert!(ss.len() == 5);
+assert!(ss.capacity() == 10);
+assert_eq!(ss.to_utf8_string().unwrap(), "hello");
+```
 
 [raw]: https://second-state.github.io/SewUp/sewup/types/struct.Raw.html
 [row]: https://second-state.github.io/SewUp/sewup/types/struct.Row.html
