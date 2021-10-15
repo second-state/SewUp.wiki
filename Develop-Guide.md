@@ -108,6 +108,11 @@ mod tests {
 }
 ```
 
+## Development
+Sewup try to help web developer develop blockchain applications as easier as before.  
+The frist thing we try to help is the storage type, you can check out [Storage Guide](storage guide) to learn more. 
+
+[storage guide]: https://github.com/second-state/SewUp/wiki/Storage-Guide
 ## Test the contract 
 In traditional block chain contract developing, developers need to deploy the compiled contract on test net.
 We want the developing experience follows the Rust way, 
