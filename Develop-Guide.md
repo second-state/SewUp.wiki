@@ -7,7 +7,7 @@ Here is the guide to help you using this macro.
 ## Initialize project
 
 ### With `cargo-sewup` command line tool
-You can initialize the project with `cargo-sewup` (required version >0.1.2-1)
+You can initialize the project with `cargo-sewup` (required version >0.1.9)
 Also you can init sewup project with different mode of [`ewasm_main`](https://second-state.github.io/SewUp/sewup_derive/attr.ewasm_main.html) with `--mode` or `-m` option, the difference mode will return different output, the return output maybe be wrapped by the result of Rust, or unwrap automatically.
 If you only care the contract is executed fail or not, you can use default mode without `-m` or `--mode` option.
 

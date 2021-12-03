@@ -23,10 +23,13 @@ address = "0xXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
 ### Install sewup tool and deploy
 Install deploy tool 
 1. Install cargo-sewup
-  `cargo install --version 0.1.2-1 cargo-sewup`
+  `cargo install cargo-sewup`
 2. Provide deploy section in the `Cargo.toml` of the contract
 3. Deploy
   `cargo sewup`
+
+- If you are using older version cargo-sewup and want to upgrade, please update by following command
+`cargo install cargo-sewup --force`
 
 ## Build with cargo sewup and deploy with other clients
 cargo-sewup can build a deployable ewasm without deploy with `--build-only`or `-b` option .
