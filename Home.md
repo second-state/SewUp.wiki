@@ -11,4 +11,6 @@ If you are a devops or block chain operator and want to deploy a sewup project, 
 
 If you are a contributor, it is welcome to work on everything on this github, including this wiki pages.
 
-The [appendix](https://github.com/second-state/SewUp/wiki/Appendix) are some material for a developler without blockchain background.
+If you are painful to setup with the developing environment, here is the script to setup environment with docker [Docker Environment](https://github.com/second-state/SewUp/wiki/Docker-Environment)
+
+The [appendix](https://github.com/second-state/SewUp/wiki/Appendix) are some material for a developer without blockchain background.
