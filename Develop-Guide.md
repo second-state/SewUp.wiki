@@ -11,6 +11,10 @@ You can initialize the project with `cargo-sewup` (required version >0.1.9)
 Also you can init sewup project with different mode of [`ewasm_main`](https://second-state.github.io/SewUp/sewup_derive/attr.ewasm_main.html) with `--mode` or `-m` option, the difference mode will return different output, the return output maybe be wrapped by the result of Rust, or unwrap automatically.
 If you only care the contract is executed fail or not, you can use default mode without `-m` or `--mode` option.
 
+0. Install Rust nightly and wasm32 target
+  `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`
+  `rustup default nightly-2021-11-29`
+  `rustup target add wasm32-unknown-unknown`
 1. Install cargo-sewup
   `cargo install cargo-sewup`
 2. Initialize project
@@ -160,3 +164,19 @@ And then following assert macros will call the one of the handlers of the runtim
 [ewasm_rusty_assert_ok](https://second-state.github.io/SewUp/sewup_derive/macro.ewasm_rusty_assert_ok.html).
 
 Choosing the macro based on the macro attribute you provide in [ewasm_main](https://second-state.github.io/SewUp/sewup_derive/attr.ewasm_main.html), you can follow the one of the examples, and the basic ideal on running test case is still the same.
+
+### Debug your sewup project
+It is recommended to develop sewup project with test driven flow.  
+You can always use `cargo test` to make sure every thing works as you expected.  
+Once you got errors on compiling runtime or compiling constructor.  
+You can use following command to debug your project.
+```
+cargo build --target=wasm32-unknown-unknown
+cargo build --features=constructor --target=wasm32-unknown-unknown
+```
+
+If you are you want to print out things in the contract, you may use `sewup::ewasm_dbg!` in your contract, then run 
+`cargo test -- --nocapture` to see the debug print of the instance you inspect.  
+Some `struct` in `sewup`, `sewup-derive` are not provided `Debug` trait, if you are not enabled the feature `debug` on the crate.
+
+We highly recommend you to go through our hackathons and slides listed in the readme.
