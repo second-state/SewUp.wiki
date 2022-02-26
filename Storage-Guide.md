@@ -29,6 +29,9 @@ assert!(ss.capacity() == 10);
 assert_eq!(ss.to_utf8_string().unwrap(), "hello");
 ```
 
+If you want to debug the storage, you can use `ewasm_storage_debug!()` or `ewasm_storage_debug!(point1)` to inspect the contract storage as following image.
+![debug storage](https://github.com/second-state/SewUp/wiki/debug_storage.png)
+
 [raw]: https://second-state.github.io/SewUp/sewup/types/struct.Raw.html
 [row]: https://second-state.github.io/SewUp/sewup/types/struct.Row.html
 [address]: https://second-state.github.io/SewUp/sewup/types/type.Address.html
